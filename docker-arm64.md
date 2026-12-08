@@ -7,16 +7,18 @@ kernel, Docker on it can also run `arm64` containers.
 slower than native, and building a Go "hello world" took 30 minutes. Use an
 `armv7` image whenever one exists.
 
-**How well this is tested:** this setup ran on a real SM-J105F (nginx, Redis,
-Node, Debian and Go all ran), using earlier system builds. The commands as
-written here were checked separately in emulated ARM containers, but have not
-been followed from start to finish on a phone.
+**How well this is tested:** installing Docker, setting up QEMU, running arm64
+containers (including the Compose example) and a reboot were done on a real
+SM-J105F with image 2026120807. The removal steps at the end were not tested.
+Redis, Node and Go, and the speed figures above, come from earlier tests on the
+same phone with older system builds.
 
 ## Before you start
 
 - The server image 2026120807 or newer, set up with `j1-setup`. Docker is not
   part of the image.
 - The phone online.
+- About 300 MB of free space for Docker, QEMU and a few small images.
 - A root shell. Run everything below on the phone.
 
 Check that the kernel can register other program formats:
@@ -132,7 +134,6 @@ Reboot once and run the `uname -m` test again to confirm it all starts by itself
 | `exec format error` | QEMU is not registered. Run `rc-service binfmt restart`, then the check in step 3. |
 | QEMU crashes or segfaults | You are probably using Alpine's QEMU package. Redo step 2. |
 | Images or containers disappeared after a reboot | The `containerd` settings in step 1. |
-| `alpine uname -m` prints the other architecture | Add `--platform linux/arm/v7` or `--platform linux/arm64` to choose. |
 
 ## Updating and removing
 
