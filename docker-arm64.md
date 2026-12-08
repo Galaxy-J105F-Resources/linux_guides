@@ -8,8 +8,8 @@ slower than native, and building a Go "hello world" took 30 minutes. Use an
 `armv7` image whenever one exists.
 
 **How well this is tested:** installing Docker, setting up QEMU, running arm64
-containers (including the Compose example) and a reboot were done on a real
-SM-J105F with image 2026120807. The removal steps at the end were not tested.
+containers (including the Compose example), a reboot, and the removal steps at
+the end were done on a real SM-J105F with image 2026120807.
 Redis, Node and Go, and the speed figures above, come from earlier tests on the
 same phone with older system builds.
 
