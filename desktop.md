@@ -4,8 +4,8 @@ The image is a server without a picture. This adds GNOME on top of it, with
 GPU drawing, touch, an on-screen keyboard, automatic rotation and sound.
 It is **experimental**.
 
-**How well this is tested:** it is in use on a real SM-J105F with image
-2026122401. Other models are untested.
+**How well this is tested:** it was used on a real SM-J105F with image
+2026122401, and removed again with 2026122402. Other models are untested.
 
 ## Before you start
 
@@ -58,8 +58,31 @@ j1-desktop disable
 reboot
 ```
 
-The packages stay installed. Do this **before** `j1-update --rollback`: an older
-release cannot undo all of it, and could not wake a screen that had switched off.
+The packages stay installed, so enabling it again is quick. Do this **before**
+`j1-update --rollback`: an older release cannot undo all of it, and could not wake
+a screen that had switched off.
+
+### Uninstall it
+
+From image 2026122402 on, this also removes the packages:
+
+```sh
+j1-desktop remove
+reboot
+j1-desktop remove
+```
+
+The first run only switches the desktop off if it is running, and asks for the
+reboot. The second one uninstalls. If the desktop was already off since the last
+start, one run is enough.
+
+Your users, their files and apps you added yourself stay. Remove an app such as
+Firefox with `apk del firefox`. Packages that you had before enabling the desktop
+stay too, but only if you first enabled it with 2026122402 or newer: earlier
+images did not write down which those were.
+
+Without the desktop, the phone's screen shows a root shell without a login, and
+sound and touch are off.
 
 ## Problems
 
