@@ -12,9 +12,9 @@ Bluetooth, and Wi-Fi is 2.4 GHz only. A [desktop](desktop.md) can be added later
 RAM and hardware revision 3 or later, but nobody has confirmed those yet. It
 refuses other phones before writing anything.
 
-**How well this is tested:** these steps, with Heimdall and `adb sideload`,
-were last done from start to finish with build 2026120806. Newer releases were
-installed as updates. Each
+**How well this is tested:** on a real SM-J105F, all steps were done with build
+2026120803, using Heimdall and `adb sideload`. The TWRP install and first start
+were repeated with 2026120806. Newer releases were installed as updates. Each
 [release](https://github.com/Galaxy-J105F-Resources/linux_tarballs/releases)
 says what was tested. Odin, and installing from a microSD card, are untested.
 
